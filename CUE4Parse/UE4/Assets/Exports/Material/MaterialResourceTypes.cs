@@ -894,6 +894,7 @@ public class FMemoryImageMaterialParameterInfo
         Index = Ar.Read<int>();
         Association = Ar.Read<EMaterialParameterAssociation>();
         Ar.Position = Ar.Position.Align(4);
+        if (Ar.Game == GAME_WutheringWaves) Ar.Position += 4;
     }
 }
 
@@ -924,7 +925,7 @@ public class FMaterialScalarParameterInfo : FMaterialBaseParameterInfo
     public FMaterialScalarParameterInfo(FMemoryImageArchive Ar) : base(Ar)
     {
         DefaultValue = Ar.Read<float>();
-        Ar.Position = Ar.Position.Align(8);
+        if (Ar.Game != GAME_WutheringWaves) Ar.Position = Ar.Position.Align(8);
     }
 }
 
