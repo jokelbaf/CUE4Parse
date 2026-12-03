@@ -335,6 +335,14 @@ namespace CUE4Parse.UE4.Assets.Exports.Animation
                 CompressedDataStructure.Bind(serializedByteStream);
                 NumFrames = CompressedDataStructure.CompressedNumberOfFrames;
             }
+            else if (serializedByteStream.Length > 0 && BoneCodecDDCHandle.StartsWith("AnimBoneCompressionCodec_ACL", StringComparison.Ordinal))
+            {
+                // the ACL plugin content (its compression settings asset) is often not cooked, the codec is named by its DDC handle
+                CompressedDataStructure = new FACLCompressedAnimData();
+                CompressedDataStructure.SerializeCompressedData(Ar);
+                CompressedDataStructure.Bind(serializedByteStream);
+                NumFrames = CompressedDataStructure.CompressedNumberOfFrames;
+            }
             else if (serializedByteStream.Length > 0)
             {
                 Log.Warning("Unknown bone compression codec {0}", BoneCodecDDCHandle);
