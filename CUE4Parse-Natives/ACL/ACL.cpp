@@ -14,7 +14,7 @@ DLLEXPORT void nTracksHeader_SetDefaultScale(acl::acl_impl::tracks_header* heade
 
 DLLEXPORT void nReadACLData(const acl::compressed_tracks& tracks, FTransform* inRefPoses, FTrackToSkeletonMap* inTrackToSkeletonMap, FTransform* outAtom)
 {
-    if (tracks.get_default_scale() != 0)
+    if (tracks.get_default_scale() != 0 && !tracks.has_trivial_default_values())
     {
         ProcessTracks<true>(tracks, inRefPoses, inTrackToSkeletonMap, outAtom);
     }
@@ -37,7 +37,7 @@ DLLEXPORT void nReadCurveACLData(const acl::compressed_tracks& tracks, float* ou
     for (uint32_t sampleIndex = 0; sampleIndex < numSamples; ++sampleIndex)
     {
         const float sample_time = rtm::scalar_min(float(sampleIndex) / sampleRate, duration);
-        context.seek(sample_time, acl::sample_rounding_policy::nearest);
+        context.seek(sample_time, acl::sample_rounding_policy::none);
         writer.SampleIndex = sampleIndex;
         context.decompress_tracks(writer);
     }
@@ -57,7 +57,7 @@ void ProcessTracks(const acl::compressed_tracks& tracks, FTransform* inRefPoses,
     for (uint32_t sampleIndex = 0; sampleIndex < numSamples; ++sampleIndex)
     {
         const float sample_time = rtm::scalar_min(float(sampleIndex) / sampleRate, duration);
-        context.seek(sample_time, acl::sample_rounding_policy::nearest);
+        context.seek(sample_time, acl::sample_rounding_policy::none);
         writer.SampleIndex = sampleIndex;
         context.decompress_tracks(writer);
     }
