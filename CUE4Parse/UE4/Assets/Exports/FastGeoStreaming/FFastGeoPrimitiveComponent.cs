@@ -52,8 +52,7 @@ public class FFastGeoPrimitiveComponent : FFastGeoComponent
             DetailMode = Ar.Read<EDetailMode>();
             bHasCustomNavigableGeometry = Ar.Read<EHasCustomNavigableGeometry>();
             RuntimeVirtualTextures = Ar.ReadArray(Ar.ReadFPackageIndex);
-            SceneProxyDesc = new FSceneProxyDesc();
-            Ar.Position += 377;
+            SceneProxyDesc = new FSceneProxyDesc { KuroPrimitiveSceneProxyDesc = new FKuroPrimitiveSceneProxyDesc(Ar) };
             return;
         }
         SurrogateComponentDescriptorIndex = Ar.Game >= GAME_UE5_8 ? Ar.Read<int>() : 0;

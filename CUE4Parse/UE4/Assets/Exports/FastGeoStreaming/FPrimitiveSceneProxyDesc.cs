@@ -9,6 +9,7 @@ namespace CUE4Parse.UE4.Assets.Exports.FastGeoStreaming;
 public class FSceneProxyDesc
 {
     public FPrimitiveSceneProxyDesc PrimitiveSceneProxyDesc;
+    public FKuroPrimitiveSceneProxyDesc? KuroPrimitiveSceneProxyDesc;
     public FStaticMeshSceneProxyDesc? StaticMeshSceneProxyDesc;
     public FInstancedStaticMeshSceneProxyDesc? InstancedStaticMeshSceneProxyDesc;
     public FSkinnedMeshSceneProxyDesc? SkinnedMeshSceneProxyDesc;
@@ -177,7 +178,15 @@ public class FStaticMeshSceneProxyDesc
         StaticMesh = Ar.ReadFPackageIndex();
         if (Ar.Game is GAME_WutheringWaves)
         {
-            Ar.Position += 84;
+            ForcedLodModel = Ar.Read<int>();
+            Ar.Position += 4;
+            MinLOD = Ar.Read<int>();
+            DistanceFieldSelfShadowBias = Ar.Read<float>();
+            DistanceFieldIndirectShadowMinVisibility = Ar.Read<float>();
+            StaticLightMapResolution = Ar.Read<int>();
+            Ar.Position += 52;
+            Ar.SkipArray(() => Ar.SkipFixedArray(sizeof(int)));
+            Ar.Position += 4;
             return;
         }
         else if (Ar.Game is GAME_SilverPalace)
