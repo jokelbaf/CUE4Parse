@@ -1152,7 +1152,7 @@ public class FMaterialPreshaderData
             StructTypes = Ar.ReadArray<FPreshaderStructType>();
             StructComponentTypes = Ar.ReadArray<EValueComponentType>();
         }
-        else if (Ar.Game >= GAME_UE5_0)
+        else if (Ar.Game >= GAME_UE5_0 || Ar.Game is GAME_WutheringWaves)
         {
             NamesOffset = Ar.ReadArray<uint>();
         }
