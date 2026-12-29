@@ -41,6 +41,7 @@ public partial class PakFileReader : AbstractAesVfsReader
 
     public readonly FArchive Ar;
     public readonly FPakInfo Info;
+    public List<string> DeletedPaths { get; } = [];
 
     public override string MountPoint { get; protected set; }
     public sealed override long Length { get; set; }
@@ -336,7 +337,7 @@ public partial class PakFileReader : AbstractAesVfsReader
             var entry = new FPakEntry(this, path, index);
             if (entry is { IsDeleted: true, Size: 0 }) continue;
             if (entry.IsEncrypted) EncryptedFileCount++;
-            files[path] = entry;
+            files.Add(path, entry);
         }
 
         Files = files;
@@ -462,7 +463,11 @@ public partial class PakFileReader : AbstractAesVfsReader
                 var path = string.Concat(mountPointSpan, dirSpan, fileNameSpan);
 
                 var offset = directoryIndex.Read<int>();
-                if (offset == int.MinValue) continue;
+                if (offset == int.MinValue)
+                {
+                    DeletedPaths.Add(path);
+                    continue;
+                }
 
                 FPakEntry entry;
                 if (offset >= 0)
@@ -482,7 +487,7 @@ public partial class PakFileReader : AbstractAesVfsReader
                     entry.Path = path;
                 }
                 if (entry.IsEncrypted) EncryptedFileCount++;
-                files[path] = entry;
+                files.Add(path, entry);
             }
         }
 
@@ -573,7 +578,7 @@ public partial class PakFileReader : AbstractAesVfsReader
                 }
 
                 if (entry.IsEncrypted) EncryptedFileCount++;
-                files[path] = entry;
+                files.Add(path, entry);
             }
         }
     }
@@ -616,7 +621,7 @@ public partial class PakFileReader : AbstractAesVfsReader
 
                 if (entry is { IsDeleted: true, Size: 0 }) continue;
                 if (entry.IsEncrypted) EncryptedFileCount++;
-                files[path] = entry;
+                files.Add(path, entry);
             }
         }
 
