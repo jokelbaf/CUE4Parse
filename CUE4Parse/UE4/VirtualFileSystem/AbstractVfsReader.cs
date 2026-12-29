@@ -122,7 +122,7 @@ namespace CUE4Parse.UE4.VirtualFileSystem
             return 3;
         }
 
-        protected const int MAX_MOUNTPOINT_TEST_LENGTH = 128;
+        protected const int MAX_MOUNTPOINT_TEST_LENGTH = 256;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool IsValidIndex(byte[] testBytes) => IsValidIndex(new FByteArchive(string.Empty, testBytes));
