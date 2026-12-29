@@ -120,7 +120,7 @@ namespace CUE4Parse.UE4.IO.Objects
                 LocalizedPackages = Ar.ReadArray<FIoContainerHeaderLocalizedPackage>();
             }
             PackageRedirects = Ar.ReadArray<FIoContainerHeaderPackageRedirect>();
-            if (Version == EIoContainerHeaderVersion.SoftPackageReferences)
+            if (Version == EIoContainerHeaderVersion.SoftPackageReferences && Ar.Game != EGame.GAME_SilverPalace)
             {
                 SoftPackageReferences = new FIoContainerHeaderSoftPackageReferences(Ar);
             }
