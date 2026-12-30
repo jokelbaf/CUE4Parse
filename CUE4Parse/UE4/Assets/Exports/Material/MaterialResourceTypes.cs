@@ -707,7 +707,7 @@ public class FMaterialCompilationOutput
     public FMaterialCompilationOutput(FMemoryImageArchive Ar)
     {
         UniformExpressionSet = new FUniformExpressionSet(Ar);
-        UserSceneTextureInputs = Ar.Game >= GAME_UE5_5 ? Ar.ReadArray(Ar.ReadFName) : [];
+        UserSceneTextureInputs = Ar.Game is >= GAME_UE5_5 or GAME_SilverPalace ? Ar.ReadArray(Ar.ReadFName) : [];
         UsedSceneTextures = Ar.Read<uint>();
         UsedPathTracingBufferTextures = Ar.Game >= GAME_UE5_3 ? Ar.Read<byte>() : (byte)0;
         if (Ar.Game >= GAME_UE5_3)
@@ -719,7 +719,7 @@ public class FMaterialCompilationOutput
         RuntimeVirtualTextureOutputAttributeMask = Ar.Read<byte>();
         b1 = Ar.Read<byte>();
         b2 = Ar.Read<byte>();
-        b3 = Ar.Game is (>= GAME_UE5_2 and < GAME_UE5_3) or >= GAME_UE5_8 ? Ar.Read<byte>() : (byte)0;
+        b3 = Ar.Game is (>= GAME_UE5_2 and < GAME_UE5_3) or >= GAME_UE5_8 or GAME_SilverPalace ? Ar.Read<byte>() : (byte)0;
         Ar.Position = Ar.Position.Align(8);
     }
 }
@@ -1231,7 +1231,7 @@ public class FRHIUniformBufferLayoutInitializer
             RenderTargetsOffset = Ar.Read<ushort>();
             StaticSlot = Ar.Read<byte>();
             BindingFlags = Ar.Read<EUniformBufferBindingFlags>();
-            if (Ar.Game >= GAME_UE5_5)
+            if (Ar.Game is >= GAME_UE5_5 or GAME_SilverPalace)
             {
                 Flags = Ar.Read<ERHIUniformBufferFlags>();
             }
